@@ -9,5 +9,5 @@ export default defineShard({
 			version: { asset: /(\d+(?:\.\d+)+)-windows/ },
 		}),
 	urls: ({ data: { urls } }) => urls,
-	releaseNotes: { releaseNotesUrl: 'https://github.com/jgm240/kilobyte/releases/tag/windows-v1.5' },
+	releaseNotes: ({ data: { releaseNotesUrl } }) => ({ releaseNotesUrl }),
 });

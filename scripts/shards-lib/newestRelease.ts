@@ -5,7 +5,7 @@ interface Options {
 	tag?: RegExp;
 	/** Names of the installers. */
 	asset: RegExp;
-	/** Reads the version (group 1) from the tag or from the first installer name. */
+	/** Reads the version (group 1) from the tag or from the installer names. */
 	version: { tag: RegExp } | { asset: RegExp };
 }
 
@@ -21,14 +21,20 @@ export const newestRelease = async ({ owner, repo, tag, asset, version }: Option
 	});
 	const [newest] = releases
 		.filter(({ draft, tag_name }) => !draft && (!tag || tag.test(tag_name)))
-		.flatMap(({ tag_name, assets }) => {
+		.flatMap(({ tag_name, assets, html_url }) => {
 			const installers = assets.filter(({ name }) => asset.test(name));
-			if (!installers[0]) return [];
-			const found =
-				'tag' in version ? version.tag.exec(tag_name) : version.asset.exec(installers[0].name);
-			if (!found?.[1]) return [];
+			const read = (name: string) =>
+				('tag' in version ? version.tag.exec(tag_name) : version.asset.exec(name))?.[1] ?? '';
 
-			return [{ version: found[1], data: { urls: installers.map((a) => a.browser_download_url) } }];
+			return [...Map.groupBy(installers, ({ name }) => read(name))]
+				.filter(([found]) => found)
+				.map(([found, files]) => ({
+					version: found,
+					data: {
+						releaseNotesUrl: html_url,
+						urls: files.map((file) => file.browser_download_url),
+					},
+				}));
 		})
 		.sort((a, b) => Anthelion.compareVersions(b.version, a.version));
 	if (!newest) throw new Error(`No release of ${owner}/${repo} has a matching installer`);

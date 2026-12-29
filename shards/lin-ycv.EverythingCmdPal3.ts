@@ -9,8 +9,5 @@ export default defineShard({
 			version: { asset: /_(\d+(?:\.\d+)+)_x64/ },
 		}),
 	urls: ({ data: { urls } }) => urls,
-	releaseNotes: {
-		releaseNotesUrl:
-			'https://github.com/lin-ycv/EverythingCommandPalette/releases/tag/v0.12.26083.0',
-	},
+	releaseNotes: ({ data: { releaseNotesUrl } }) => ({ releaseNotesUrl }),
 });
