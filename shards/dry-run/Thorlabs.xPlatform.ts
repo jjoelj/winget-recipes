@@ -9,8 +9,4 @@ export default defineShard({
 			nestedInstallerMatches: ['MCLS2_Software_Package/Components/xPlatform/xPlatform_Setup.exe'],
 		},
 	],
-	state: {
-		source: 'value',
-		value: '{version}',
-	},
 });
