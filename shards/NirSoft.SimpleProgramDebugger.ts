@@ -13,5 +13,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/simpleprogramdebugger-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/simple_program_debugger.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

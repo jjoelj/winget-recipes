@@ -12,5 +12,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/network_counters_watch.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

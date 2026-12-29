@@ -13,5 +13,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/networkopenedfiles-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/network_opened_files.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

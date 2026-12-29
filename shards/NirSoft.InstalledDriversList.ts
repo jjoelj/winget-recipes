@@ -13,5 +13,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/installed_drivers_list.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

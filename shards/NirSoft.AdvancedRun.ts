@@ -18,5 +18,8 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://www.nirsoft.net/utils/advanced_run.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

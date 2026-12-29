@@ -12,5 +12,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/qr_code_generator.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

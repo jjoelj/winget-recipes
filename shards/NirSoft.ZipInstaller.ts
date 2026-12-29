@@ -18,5 +18,8 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://www.nirsoft.net/utils/zipinst.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

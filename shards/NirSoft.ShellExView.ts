@@ -14,5 +14,8 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/shexview-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://www.nirsoft.net/utils/shexview.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

@@ -18,5 +18,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/download_speed_tester.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

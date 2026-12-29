@@ -12,5 +12,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/disk_counters_view.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

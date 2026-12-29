@@ -12,5 +12,8 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://www.nirsoft.net/utils/usb_log_view.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

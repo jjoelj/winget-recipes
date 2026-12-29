@@ -13,5 +13,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/resourcesextract-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/resources_extract.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

@@ -12,5 +12,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/manage_wireless_networks.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

@@ -25,5 +25,9 @@ export default defineShard({
 			},
 		},
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/outlook_nk2_edit.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

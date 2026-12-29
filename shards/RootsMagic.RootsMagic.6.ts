@@ -9,5 +9,8 @@ export default defineShard({
 		url: 'https://files.rootsmagic.com/RM6/RM6Setup.exe',
 		header: 'etag',
 	},
+	releaseNotes: {
+		releaseNotesUrl: 'http://blog.rootsmagic.com/?p=1460',
+	},
 	replace: true,
 });

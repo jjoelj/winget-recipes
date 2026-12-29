@@ -19,5 +19,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/bluescreenview-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/blue_screen_view.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

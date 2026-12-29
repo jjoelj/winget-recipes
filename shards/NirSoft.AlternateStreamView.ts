@@ -13,5 +13,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/alternatestreamview-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/alternate_data_streams.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

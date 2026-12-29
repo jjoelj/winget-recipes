@@ -13,5 +13,9 @@ export default defineShard({
 		},
 		'https://www.nirsoft.net/utils/batteryinfoview-x64.zip',
 	],
+	releaseNotes: {
+		releaseNotesUrl:
+			'https://www.nirsoft.net/utils/battery_information_view.html#:~:text=Versions%20History',
+	},
 	replace: true,
 });

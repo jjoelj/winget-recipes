@@ -9,5 +9,8 @@ export default defineShard({
 		url: 'https://files.rootsmagic.com/RM7/RM7Setup.exe',
 		header: 'etag',
 	},
+	releaseNotes: {
+		releaseNotesUrl: 'https://community.rootsmagic.com/t/rootsmagic-7-7-0-and-update-history/1077',
+	},
 	replace: true,
 });
