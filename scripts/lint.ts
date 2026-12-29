@@ -4,6 +4,7 @@ import { basename, dirname, join } from 'node:path';
 
 import 'anthelion/globals';
 import { $ } from 'bun';
+import Papa from 'papaparse';
 
 import { compareVersions } from './versions.ts';
 
@@ -38,8 +39,8 @@ const shardFiles: Rule = async (_, report) => {
 
 // Another bot already submits these packages, so a shard here would race it.
 const maintained: Rule = async (shards, report) => {
-	const rows = (await readFile('maintainers.csv', 'utf8')).trim().split('\n').slice(1);
-	const maintainers = new Map(rows.map((row) => [row.split(',')[0]!.toLowerCase(), row.split(',')[1] ?? '']));
+	const rows = Papa.parse<string[]>(await readFile('maintainers.csv', 'utf8'), { skipEmptyLines: true }).data.slice(1);
+	const maintainers = new Map(rows.map(([id, logins = '']) => [id!.toLowerCase(), logins]));
 	const wildcards = [...maintainers].filter(([pattern]) => pattern.endsWith('.*'));
 	for (const shard of shards.filter((shard) => !dryRunOnly(shard))) {
 		const key = id(shard).toLowerCase();
