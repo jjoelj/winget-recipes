@@ -3,7 +3,7 @@ export default defineShard({
 	github: {
 		owner: 'deezer',
 		repo: 'caupain',
-		method: 'api-latest',
+		method: 'api-list',
 		assetRegex: /^caupain-[\d.]+-windows\.zip$/,
 	},
 });
