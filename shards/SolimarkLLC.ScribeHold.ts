@@ -3,4 +3,5 @@ export default defineShard({
 	appinstaller: {
 		url: 'https://updates.scribehold.com/ScribeHold.appinstaller',
 	},
+	releaseNotes: { releaseNotesUrl: 'https://scribehold.com/downloads' },
 });

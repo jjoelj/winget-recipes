@@ -5,4 +5,7 @@ export default defineShard({
 		url: ['https://valentin-software.com/downloads/pvsol-premium/latest'],
 		regex: /setup_pvsolpremium_(\d+(?:_\d+)+)/i,
 	},
+	releaseNotes: {
+		releaseNotesUrl: 'https://valentin-software.com/en/products/pvsol-premium/#release-notes',
+	},
 });

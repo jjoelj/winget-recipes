@@ -5,4 +5,5 @@ export default defineShard({
 		regex: /<h2 class="xc-body1">(\d+(?:\.\d+)+)</i,
 	},
 	urls: ['https://cdn.netsarang.net/1bd8fb31/Xcasca-{version}-Setup.exe'],
+	releaseNotes: { releaseNotesUrl: 'https://www.xcasca.com/en/update-history/desktop' },
 });

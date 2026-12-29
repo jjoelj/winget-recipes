@@ -5,4 +5,5 @@ export default defineShard({
 		regex: /"softwareVersion":\s*"(\d+(?:\.\d+)+)"/i,
 	},
 	urls: ['https://zuentec.de/download/ORDNA-{version}-Setup.exe'],
+	releaseNotes: { releaseNotesUrl: 'https://zuentec.de/en/changelog.html' },
 });

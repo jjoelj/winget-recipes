@@ -7,4 +7,7 @@ export default defineShard({
 	urls: [
 		'https://download.computec.one/software/appengine/releases/CompuTec.AppEngine.{version}.msi',
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://learn.computec.one/docs/appengine/releases/appengine/release-notes',
+	},
 });

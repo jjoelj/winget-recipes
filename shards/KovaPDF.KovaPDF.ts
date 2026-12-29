@@ -5,4 +5,5 @@ export default defineShard({
 		regex: /kovaPDF-Setup-(\d+(?:\.\d+)+)\.exe/i,
 	},
 	urls: ['https://downloads.kovapdf.com/desktop/{version}/kovaPDF-Setup-{version}.exe'],
+	releaseNotes: { releaseNotesUrl: 'https://www.kovapdf.com/desktop-app?v={version}' },
 });
