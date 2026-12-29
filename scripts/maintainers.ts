@@ -60,7 +60,7 @@ async function shards(dir: string) {
 		}
 		// A group file exports one shard for each Id.
 		const group = (await readFile(join(dir, path), 'utf8')).split(/^export default \{$/m)[1] ?? '';
-		const members = [...group.matchAll(/^\t'([^']+)': /gm)].map(([, id]) => id!);
+		const members = [...group.matchAll(/^\t'([^']+)':/gm)].map(([, id]) => id!);
 		if (!members.length) throw new Error(`Found no package Ids in ${path}`);
 		ids.push(...members);
 	}
@@ -72,22 +72,18 @@ async function anthelion() {
 }
 
 async function b0t() {
-	const dir = await checkout('b0t-at/winget-pkgs-updates', [
-		'/.github/workflows-data/',
-		'/.github/workflows/update-script-packages.yml',
-	]);
-	const ids: string[] = [];
-	for (const path of await files(dir, '.github/workflows-data/*.packages.json')) {
-		ids.push(
-			...JSON.parse(await readFile(join(dir, path), 'utf8')).map((p: { id: string }) => p.id),
-		);
-	}
-	const workflow = await readFile(
-		join(dir, '.github/workflows/update-script-packages.yml'),
-		'utf8',
+	const lists = ['github-releases-monitored.yml', 'script-packages.yml'];
+	const dir = await checkout(
+		'b0t-at/winget-pkgs-updates',
+		lists.map((list) => `/${list}`),
 	);
-	ids.push(...[...workflow.matchAll(/^\s*- PackageName: "([^"]+)"/gm)].map(([, id]) => id!));
-	return ids;
+	const packages = await Promise.all(
+		lists.map(
+			async (list) =>
+				Bun.YAML.parse(await readFile(join(dir, list), 'utf8')) as { id: string }[],
+		),
+	);
+	return packages.flat().map(({ id }) => id);
 }
 
 // Each update/auto/auto_*.py script updates the packages in its fork under one manifests folder.
