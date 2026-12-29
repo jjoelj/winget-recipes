@@ -1,23 +1,15 @@
-// This app has a fixed release tag, and the repo also has other releases, so take the newest release that has it.
+// One release holds every version, so take the newest installer in it.
 const pattern = /^AVE-(\d+(?:\.\d+)+)-Setup-x64\.msi$/i;
 
 export default defineShard({
 	strategy: async () => {
-		const { data: releases } = await Anthelion.github.rest.repos.listReleases({
+		const release = await Anthelion.getReleaseByTag({
 			owner: 'avarwand',
 			repo: 'AVE',
-			per_page: 100,
+			tag: 'wgave',
 		});
-		for (const { draft, assets } of releases) {
-			const installers = assets.filter(({ name }) => pattern.test(name));
-			if (draft || !installers.length) continue;
-
-			const {
-				groups: [version],
-			} = Anthelion.match(installers[0]!.name, pattern);
-			return { version, data: { urls: installers.map((asset) => asset.browser_download_url) } };
-		}
-		throw new Error('No release has a matching installer');
+		const versions = release.assets.flatMap(({ name }) => pattern.exec(name)?.[1] ?? []);
+		return { version: versions.sort(Anthelion.compareVersions).at(-1)! };
 	},
-	urls: ({ data: { urls } }) => urls,
+	urls: ['https://github.com/avarwand/AVE/releases/download/wgave/AVE-{version}-Setup-x64.msi'],
 });
