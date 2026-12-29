@@ -12,4 +12,5 @@ export default defineShard({
 		return { version: versions.sort(Anthelion.compareVersions).at(-1)! };
 	},
 	urls: ['https://github.com/avarwand/AGm/releases/download/wgagm/AGm-{version}-Setup-x64.msi'],
+	releaseNotes: { releaseNotesUrl: 'https://github.com/avarwand/AGm/releases/latest' },
 });

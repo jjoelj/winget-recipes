@@ -12,4 +12,5 @@ export default defineShard({
 		return { version: versions.sort(Anthelion.compareVersions).at(-1)! };
 	},
 	urls: ['https://github.com/avarwand/AVE/releases/download/wgave/AVE-{version}-Setup-x64.msi'],
+	releaseNotes: { releaseNotesUrl: 'https://github.com/avarwand/AVE/releases/latest' },
 });

@@ -20,4 +20,5 @@ export default defineShard({
 		throw new Error('No release has a matching installer');
 	},
 	urls: ({ data: { urls } }) => urls,
+	releaseNotes: { releaseNotesUrl: 'https://github.com/avarwand/ABFZ/releases/tag/v{version}' },
 });
