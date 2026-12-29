@@ -1,0 +1,13 @@
+export default defineShard({
+	strategy: 'static',
+	version: {
+		source: 'file',
+	},
+	urls: ['https://cdn.iobit.com/dl/rpg-setup.exe'],
+	state: {
+		source: 'response-header',
+		url: 'https://cdn.iobit.com/dl/rpg-setup.exe',
+		header: 'etag',
+	},
+	replace: true,
+});

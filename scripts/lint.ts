@@ -50,21 +50,37 @@ const shardFiles: Rule = async (shards, report) => {
 	}
 };
 
-// Another bot already submits these packages, so a shard here would race it.
+// The logins that scripts/maintainers.ts reads package lists for. Every other login needs evidence.
+const TRUSTED = new Set(['spectopo', 'UnownBot', 'damn-good-b0t']);
+
+// A shard in shards would race another maintainer, and a dry-run shard without one means that nobody updates the package.
 const maintained: Rule = async (shards, report) => {
-	const rows = Papa.parse<string[]>(await readFile('maintainers.csv', 'utf8'), { skipEmptyLines: true }).data.slice(1);
-	const maintainers = new Map(rows.map(([id, logins = '']) => [id!.toLowerCase(), logins]));
+	const rows = Papa.parse<string[]>(await readFile('maintainers.csv', 'utf8'), { skipEmptyLines: true })
+		.data.slice(1)
+		.map(([pattern = '', logins = '', evidence = '']) => ({
+			pattern,
+			evidence,
+			others: logins.split(';').filter((login) => login && login !== (process.env.GITHUB_REPOSITORY_OWNER ?? 'pl4nty')),
+		}));
+	const maintainers = new Map(rows.map(({ pattern, others }) => [pattern.toLowerCase(), others]));
 	const wildcards = [...maintainers].filter(([pattern]) => pattern.endsWith('.*'));
-	for (const shard of shards.filter((shard) => !dryRunOnly(shard))) {
+	// Wildcards come from winget-pkgs .package files. A script in a winget-pkgs fork does not show that it sends updates.
+	for (const { pattern, others, evidence } of rows.filter(({ pattern }) => !pattern.endsWith('.*'))) {
+		const unproven = others.filter((login) => !TRUSTED.has(login));
+		if (unproven.length && (!evidence || /\/winget-pkgs[^/]*\/blob\//.test(evidence)))
+			report('maintainers.csv', `${pattern} has no evidence that ${unproven.join(', ')} updates it`);
+	}
+	const live = new Set(shards.filter((shard) => !dryRunOnly(shard)).map((shard) => id(shard).toLowerCase()));
+	for (const shard of shards) {
 		const key = id(shard).toLowerCase();
 		const others = [
-			maintainers.get(key) ?? '',
-			...wildcards.filter(([pattern]) => `${key}.`.startsWith(pattern.slice(0, -1))).map(([, logins]) => logins),
-		]
-			.join(';')
-			.split(';')
-			.filter((login) => login && login !== (process.env.GITHUB_REPOSITORY_OWNER ?? 'pl4nty'));
-		if (others.length) report(shard, `package is maintained by ${others.join(', ')}`);
+			...(maintainers.get(key) ?? []),
+			...wildcards.filter(([pattern]) => `${key}.`.startsWith(pattern.slice(0, -1))).flatMap(([, logins]) => logins),
+		];
+		if (!dryRunOnly(shard)) {
+			if (others.length) report(shard, `package is maintained by ${others.join(', ')}`);
+		} else if (live.has(key)) report(shard, 'package also has a shard in shards');
+		else if (!others.length) report(shard, 'dry-run shard has no maintainer in maintainers.csv, so nobody updates the package');
 	}
 };
 

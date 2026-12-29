@@ -1,0 +1,13 @@
+export default defineShard({
+	strategy: 'static',
+	version: {
+		source: 'product',
+	},
+	urls: ['https://files.rootsmagic.com/RM6/RM6Setup.exe'],
+	state: {
+		source: 'response-header',
+		url: 'https://files.rootsmagic.com/RM6/RM6Setup.exe',
+		header: 'etag',
+	},
+	replace: true,
+});
