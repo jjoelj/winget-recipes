@@ -10,7 +10,10 @@ export default defineShard({
 		header: 'last-modified',
 	},
 	releaseNotes: {
+		source: 'plain-text',
+		sourceUrl: 'https://www.easefilter.com/info/easefilter_changeset.txt',
 		releaseNotesUrl: 'https://www.easefilter.com/info/easefilter_changeset.txt',
+		cleanup: false,
 	},
 	replace: true,
 });
