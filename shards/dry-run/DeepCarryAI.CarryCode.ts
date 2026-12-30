@@ -1,12 +1,8 @@
-import { newestRelease } from '../../scripts/shards-lib/newestRelease';
-
 export default defineShard({
-	strategy: () =>
-		newestRelease({
-			owner: 'deepcarryai',
-			repo: 'carrycode',
-			asset: /windows.*\.zip$/i,
-			version: { tag: /^v(\d+(?:\.\d+)+)$/ },
-		}),
-	urls: ({ data: { urls } }) => urls,
+	strategy: 'json',
+	json: {
+		url: 'https://carrycode.ai/welcome.json',
+		path: 'latest_version',
+	},
+	urls: ['https://cdn.carrycode.ai/releases/{version}/carrycode-{version}-windows-x86_64.zip'],
 });
