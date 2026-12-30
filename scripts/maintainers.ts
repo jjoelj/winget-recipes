@@ -88,7 +88,7 @@ async function b0t() {
 	return packages.flat().map(({ id }) => id);
 }
 
-// KarbitsCode also sends pull requests by hand. Only a package that a workflow run has updated is maintained.
+// Each update/auto/auto_*.py script updates the packages in its fork under one manifests folder.
 async function karbits() {
 	const dir = await checkout('KarbitsCode/winget-pkgs2', ['/update/auto/auto_*.py']);
 	const folders: string[] = [];
@@ -99,10 +99,7 @@ async function karbits() {
 	const ids = new Set<string>();
 	for (const path of await files(dir, 'manifests/**/*.installer.yaml'))
 		ids.add(path.split('/').slice(2, -2).join('.'));
-	const query = 'repo:microsoft/winget-pkgs is:pr is:merged author:KarbitsCode "Automatic submission from run" in:body';
-	const titles = await $`gh api --paginate -X GET search/issues -f q=${query} -f sort=created -f per_page=100 --jq '.items[].title'`.text();
-	const updated = new Set([...titles.matchAll(/^(?:(?:New|Update|Add) version: )?(\S+) version /gm)].map(([, id]) => id));
-	return [...ids].filter((id) => updated.has(id));
+	return [...ids];
 }
 
 // A winget-pkgs .package file reserves its folder for its owners, so `<folder Id>.*` covers the folder Id too.

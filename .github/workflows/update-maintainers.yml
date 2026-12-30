@@ -41,8 +41,6 @@ jobs:
 
       - name: Update Maintainers
         run: bun scripts/maintainers.ts
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       - name: Commit
         if: github.event_name != 'pull_request'

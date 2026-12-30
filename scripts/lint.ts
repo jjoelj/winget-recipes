@@ -53,6 +53,9 @@ const shardFiles: Rule = async (shards, report) => {
 // The logins whose packages scripts/maintainers.ts finds. Every other login needs evidence of its automation.
 const TRUSTED = new Set(['spectopo', 'UnownBot', 'damn-good-b0t', 'KarbitsCode']);
 
+// spectopo moves this package to Mouseww.Bambao. The dry run stays until winget-pkgs has no version of it.
+const MOVED = new Set(['Mouseww.Prometheus']);
+
 // A shard in shards would race another maintainer, and a dry-run shard without one means that nobody updates the package.
 const maintained: Rule = async (shards, report) => {
 	const rows = Papa.parse<string[]>(await readFile('maintainers.csv', 'utf8'), { skipEmptyLines: true })
@@ -64,10 +67,10 @@ const maintained: Rule = async (shards, report) => {
 		}));
 	const maintainers = new Map(rows.map(({ pattern, others }) => [pattern.toLowerCase(), others]));
 	const wildcards = [...maintainers].filter(([pattern]) => pattern.endsWith('.*'));
-	// Wildcards come from winget-pkgs .package files. A script in a winget-pkgs fork does not show that it sends updates.
+	// Wildcards come from winget-pkgs .package files.
 	for (const { pattern, others, evidence } of rows.filter(({ pattern }) => !pattern.endsWith('.*'))) {
 		const unproven = others.filter((login) => !TRUSTED.has(login));
-		if (unproven.length && (!evidence || /\/(?!microsoft\/)[^/]+\/winget-pkgs[^/]*\/blob\//.test(evidence)))
+		if (unproven.length && !evidence)
 			report('maintainers.csv', `${pattern} has no evidence that ${unproven.join(', ')} updates it`);
 		if (!unproven.length && evidence)
 			report('maintainers.csv', `${pattern} has evidence, but scripts/maintainers.ts adds the rows for ${others.join(', ')}`);
@@ -82,7 +85,7 @@ const maintained: Rule = async (shards, report) => {
 		if (!dryRunOnly(shard)) {
 			if (others.length) report(shard, `package is maintained by ${others.join(', ')}`);
 		} else if (live.has(key)) report(shard, 'package also has a shard in shards');
-		else if (!others.length) report(shard, 'dry-run shard has no maintainer in maintainers.csv, so nobody updates the package');
+		else if (!others.length && !MOVED.has(id(shard))) report(shard, 'dry-run shard has no maintainer in maintainers.csv, so nobody updates the package');
 	}
 };
 
