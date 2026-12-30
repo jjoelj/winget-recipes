@@ -5,6 +5,11 @@ export default defineShard({
 		repo: 'WAU-Settings-GUI',
 	},
 	urls: [
-		'https://github.com/KnifMelti/WAU-Settings-GUI/releases/download/v{version}/WAU-Settings-GUI-v{version}.zip',
+		{
+			url: 'https://github.com/KnifMelti/WAU-Settings-GUI/releases/download/v{version}/WAU-Settings-GUI-v{version}.zip',
+			overrides: {
+				ElevationRequirement: 'elevatesSelf',
+			},
+		},
 	],
 });

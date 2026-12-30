@@ -67,7 +67,7 @@ const maintained: Rule = async (shards, report) => {
 	// Wildcards come from winget-pkgs .package files. A script in a winget-pkgs fork does not show that it sends updates.
 	for (const { pattern, others, evidence } of rows.filter(({ pattern }) => !pattern.endsWith('.*'))) {
 		const unproven = others.filter((login) => !TRUSTED.has(login));
-		if (unproven.length && (!evidence || /\/winget-pkgs[^/]*\/blob\//.test(evidence)))
+		if (unproven.length && (!evidence || /\/(?!microsoft\/)[^/]+\/winget-pkgs[^/]*\/blob\//.test(evidence)))
 			report('maintainers.csv', `${pattern} has no evidence that ${unproven.join(', ')} updates it`);
 		if (!unproven.length && evidence)
 			report('maintainers.csv', `${pattern} has evidence, but scripts/maintainers.ts adds the rows for ${others.join(', ')}`);
