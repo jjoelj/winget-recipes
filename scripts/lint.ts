@@ -719,7 +719,8 @@ const rules: Record<string, Rule> = process.argv.includes('--dry-run')
 		};
 
 const WARNINGS = new Set(['release-notes-url', 'release-notes-text', 'policy-words']);
-// GitHub shows only 10 warnings per step, so pull requests get warnings for their own shards only.
+// Pull requests get warnings and maintainer errors for their own files only: GitHub shows only 10 warnings per step,
+// and other maintainers change their package lists at any time. The daily Update Maintainers run checks every shard.
 const changed = process.env.BASE && (await $`git diff --name-only ${process.env.BASE} HEAD`.text()).split('\n');
 const shards: string[] = [];
 for (const file of (await Array.fromAsync(glob('shards/{*,dry-run/*}.ts'))).sort()) {
@@ -731,7 +732,7 @@ for (const [name, rule] of Object.entries(rules)) {
 	await rule(shards, (shard, message) => {
 		const file = fileOf(shard);
 		const level = WARNINGS.has(name) ? 'warning' : 'error';
-		if (level === 'warning' && changed && !changed.includes(file)) return;
+		if ((level === 'warning' || name === 'maintained') && changed && !changed.includes(file)) return;
 		if (level === 'error') errors++;
 		// Annotations without a line show only in the check run, not on the pull request's changed files.
 		console.log(`::${level} file=${file},line=1,title=${name}::${shard === file ? '' : `${id(shard)}: `}${message}`);
