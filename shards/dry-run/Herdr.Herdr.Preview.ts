@@ -11,7 +11,9 @@ export default defineShard({
 		const cargo = await Anthelion.ky(
 			`https://raw.githubusercontent.com/herdrdev/herdr/${version}/Cargo.toml`,
 		).text();
-		const [, base] = Anthelion.match(cargo, /^version = "([^"]+)"/m, 'No version in Cargo.toml');
+		const {
+			groups: [base],
+		} = Anthelion.match(cargo, /^version = "([^"]+)"/m, 'No version in Cargo.toml');
 
 		return { version: `${base}-${version.replace('-', '.')}`, data };
 	},

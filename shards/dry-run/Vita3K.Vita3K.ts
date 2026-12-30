@@ -5,12 +5,16 @@ export default defineShard({
 			repo: 'Vita3K',
 			tag: 'continuous',
 		});
-		const [, commit] = Anthelion.match(
+		const {
+			groups: [commit],
+		} = Anthelion.match(
 			release.body ?? '',
 			/commit: ([\da-f]{40})/,
 			'No commit in the release text',
 		);
-		const [, build] = Anthelion.match(
+		const {
+			groups: [build],
+		} = Anthelion.match(
 			release.body ?? '',
 			/Vita3K Build: (\d+)/,
 			'No build number in the release text',
@@ -24,7 +28,7 @@ export default defineShard({
 					cmake,
 					new RegExp(String.raw`APP_VER_${part} (\d+)`),
 					'No version in version.cmake',
-				)[1],
+				).groups[0],
 		);
 
 		return { version: [...parts, build].join('.') };

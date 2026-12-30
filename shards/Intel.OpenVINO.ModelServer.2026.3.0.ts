@@ -7,4 +7,7 @@ export default defineShard({
 	urls: [
 		'https://storage.openvinotoolkit.org/repositories/openvino_model_server/winget/{version}/openvino_model_server_{version}.msix',
 	],
+	releaseNotes: {
+		releaseNotesUrl: 'https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html',
+	},
 });
