@@ -50,8 +50,8 @@ const shardFiles: Rule = async (shards, report) => {
 	}
 };
 
-// The logins that scripts/maintainers.ts reads package lists for. Every other login needs evidence.
-const TRUSTED = new Set(['spectopo', 'UnownBot', 'damn-good-b0t']);
+// The logins whose packages scripts/maintainers.ts finds. Every other login needs evidence of its automation.
+const TRUSTED = new Set(['spectopo', 'UnownBot', 'damn-good-b0t', 'KarbitsCode']);
 
 // A shard in shards would race another maintainer, and a dry-run shard without one means that nobody updates the package.
 const maintained: Rule = async (shards, report) => {
@@ -69,6 +69,8 @@ const maintained: Rule = async (shards, report) => {
 		const unproven = others.filter((login) => !TRUSTED.has(login));
 		if (unproven.length && (!evidence || /\/winget-pkgs[^/]*\/blob\//.test(evidence)))
 			report('maintainers.csv', `${pattern} has no evidence that ${unproven.join(', ')} updates it`);
+		if (!unproven.length && evidence)
+			report('maintainers.csv', `${pattern} has evidence, but scripts/maintainers.ts adds the rows for ${others.join(', ')}`);
 	}
 	const live = new Set(shards.filter((shard) => !dryRunOnly(shard)).map((shard) => id(shard).toLowerCase()));
 	for (const shard of shards) {
