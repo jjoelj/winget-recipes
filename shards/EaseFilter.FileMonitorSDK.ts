@@ -10,7 +10,7 @@ export default defineShard({
 		header: 'last-modified',
 	},
 	releaseNotes: ({ version }) => ({
-		source: 'plain-text',
+		source: 'html',
 		sourceUrl: 'https://www.easefilter.com/info/easefilter_changeset.txt',
 		regex: new RegExp(
 			String.raw`^${version.replaceAll('.', String.raw`\.`)} \([^)]*\)[^\n]*\n([\s\S]*?)(?=^\d+(?:\.\d+)+ \(|(?![\s\S]))`,
