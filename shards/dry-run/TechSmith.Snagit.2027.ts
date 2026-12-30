@@ -9,5 +9,8 @@ export default defineShard({
 
 		return { version };
 	},
-	urls: ['https://download.techsmith.com/snagit/releases/{version|.|}/snagit.exe'],
+	urls: [
+		'https://download.techsmith.com/snagit/releases/{version|.|}/snagit.exe',
+		'https://download.techsmith.com/snagit/releases/{version|.|}/snagit.msi',
+	],
 });
