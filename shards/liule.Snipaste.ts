@@ -1,8 +1,8 @@
 export default defineShard({
-	strategy: 'redirect-match',
-	redirectMatch: {
-		url: ['https://dl.snipaste.com/win-x64'],
-		regex: /\/Snipaste-(\d+(?:\.\d+)+)-x64\.zip/i,
+	strategy: 'page-match',
+	pageMatch: {
+		url: 'https://www.snipaste.com/download.html',
+		regex: /\/archives\/Snipaste-(\d+(?:\.\d+)+)-x64\.zip/i,
 	},
 	urls: [
 		'https://download.snipaste.com/archives/Snipaste-{version}-x86.zip',
