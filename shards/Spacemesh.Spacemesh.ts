@@ -9,5 +9,5 @@ export default defineShard({
 			version: { tag: /^v(\d+(?:\.\d+)+)$/ },
 		}),
 	urls: ({ data: { urls } }) => urls,
-	releaseNotes: { releaseNotesUrl: 'https://github.com/spacemeshos/smapp/releases/tag/v0.2.6' },
+	releaseNotes: ({ data: { releaseNotesUrl } }) => ({ releaseNotesUrl }),
 });

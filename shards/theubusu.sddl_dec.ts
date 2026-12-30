@@ -9,5 +9,5 @@ export default defineShard({
 			version: { tag: /^release_(\d+(?:\.\d+)+)$/ },
 		}),
 	urls: ({ data: { urls } }) => urls,
-	releaseNotes: { releaseNotesUrl: 'https://github.com/theubusu/sddl_dec/releases/tag/release' },
+	releaseNotes: ({ data: { releaseNotesUrl } }) => ({ releaseNotesUrl }),
 });

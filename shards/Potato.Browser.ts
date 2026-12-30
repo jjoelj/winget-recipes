@@ -9,7 +9,5 @@ export default defineShard({
 			version: { asset: /Setup\.(\d+(?:\.\d+)+)\.exe$/i },
 		}),
 	urls: ({ data: { urls } }) => urls,
-	releaseNotes: {
-		releaseNotesUrl: 'https://github.com/Rohit978/potato-browser/releases/tag/v2.0.1',
-	},
+	releaseNotes: ({ data: { releaseNotesUrl } }) => ({ releaseNotesUrl }),
 });
