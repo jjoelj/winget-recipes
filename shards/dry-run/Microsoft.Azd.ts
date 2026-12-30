@@ -9,8 +9,4 @@ export default defineShard({
 	releaseNotes: {
 		releaseNotesUrl: 'https://github.com/Azure/azure-dev/releases',
 	},
-	state: {
-		source: 'value',
-		value: '{version}',
-	},
 });
