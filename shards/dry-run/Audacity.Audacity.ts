@@ -3,10 +3,13 @@ export default defineShard({
 	github: {
 		owner: 'audacity',
 		repo: 'audacity',
-		method: 'api-latest',
-		assetRegex: /^audacity-win-[\d.]+-(?:x86_64|arm64)\.msi$/,
+		tagRegex: /^Audacity-/,
 	},
 	version: {
 		source: 'display',
 	},
+	urls: [
+		'https://github.com/audacity/audacity/releases/download/{github.rawTag}/audacity-win-{version}-x86_64.msi',
+		'https://github.com/audacity/audacity/releases/download/{github.rawTag}/audacity-win-{version}-arm64.msi',
+	],
 });

@@ -7,6 +7,9 @@ export default defineShard({
 	},
 	urls: [
 		'https://qemu.weilnetz.de/w64/{captures.year}/qemu-w64-setup-{captures.year}{captures.month}{captures.day}.exe',
-		'https://qemu.weilnetz.de/aarch64/{captures.year}/qemu-arm-setup-{captures.year}{captures.month}{captures.day}.exe',
+		{
+			url: 'https://qemu.weilnetz.de/aarch64/{captures.year}/qemu-arm-setup-{captures.year}{captures.month}{captures.day}.exe',
+			overrides: { Architecture: 'arm64' },
+		},
 	],
 });
