@@ -1,0 +1,50 @@
+name: arm64 launch test
+
+on:
+  push:
+    branches:
+      - claude/project-thread-u3wnsq
+    paths:
+      - .github/workflows/arm64-launch-test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    steps:
+      - name: Launch BambuStudio arm64
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $zip = "$env:RUNNER_TEMP\bambu.zip"
+          Invoke-WebRequest 'https://github.com/BenJule/BambuStudio/releases/download/v02.07.01.11820-bj.0/BambuStudio_windows_arm64_V02.07.01.11820_portable.zip' -OutFile $zip
+          "sha256 $((Get-FileHash $zip).Hash) (manifest 937B9125D22E898807E8C1B66B4120EFEE33B315F4207D3E4AA57CBE28B8EB0D)"
+          "arch $env:PROCESSOR_ARCHITECTURE"
+          Invoke-WebRequest 'https://aka.ms/vs/17/release/vc_redist.arm64.exe' -OutFile "$env:RUNNER_TEMP\vc.exe"
+          $vc = Start-Process "$env:RUNNER_TEMP\vc.exe" -ArgumentList '/install','/quiet','/norestart' -Wait -PassThru
+          "vcredist arm64 exit $($vc.ExitCode)"
+          $dir = "$env:RUNNER_TEMP\bambu"
+          Expand-Archive $zip $dir -Force
+          $exe = Join-Path $dir 'install-dir\bambu-studio.exe'
+          "exe exists $(Test-Path $exe)"
+          $b = [IO.File]::ReadAllBytes($exe); $pe = [BitConverter]::ToInt32($b, 0x3C)
+          'PE machine 0x{0:X4}' -f [BitConverter]::ToUInt16($b, $pe + 4)
+          $links = "$env:RUNNER_TEMP\links"
+          New-Item -ItemType Directory $links -Force | Out-Null
+          New-Item -ItemType SymbolicLink -Path "$links\bambu-studio.exe" -Target $exe | Out-Null
+          foreach ($case in @(@{Name = 'direct'; Path = $exe}, @{Name = 'symlink (like WinGet Links)'; Path = "$links\bambu-studio.exe"})) {
+            $p = Start-Process $case.Path -PassThru
+            $null = $p.Handle
+            $exited = $p.WaitForExit(60000)
+            if ($exited) {
+              '{0}: exited within 60 s, code {1} (0x{1:X8})' -f $case.Name, $p.ExitCode
+            } else {
+              "$($case.Name): still running after 60 s, window title '$($p.MainWindowTitle)'"
+              Stop-Process -Id $p.Id -Force
+            }
+          }
+          Get-WinEvent -FilterHashtable @{LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddMinutes(-10)} -ErrorAction SilentlyContinue |
+            Select-Object -First 10 | ForEach-Object { "event $($_.ProviderName) $($_.Id): $($_.Message -replace '\s+', ' ')" }
